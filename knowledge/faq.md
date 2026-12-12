@@ -1,34 +1,89 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Văn Miếu – Quốc Tử Giám: hỏi đáp cho khách tham quan
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Nguồn: website chính thức của di tích, https://vanmieu.gov.vn (các trang "Thông tin cho du khách",
+"Lịch sử di tích", "Bia tiến sĩ", "Tour đêm", "Thư pháp"), truy cập ngày 12/12/2026.
+Nội dung được viết lại thành câu ngắn để đọc thành tiếng. Giá vé và giờ mở cửa có thể thay đổi.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Văn Miếu mở cửa mấy giờ, đóng cửa mấy giờ?
+Văn Miếu mở cửa từ 8 giờ sáng đến 5 giờ chiều, tất cả các ngày trong tuần.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Giá vé vào cửa tham quan Văn Miếu cho người lớn là bao nhiêu tiền?
+Vé tiêu chuẩn cho người lớn là 70 nghìn đồng, áp dụng cho khách tham quan phổ thông.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Học sinh, sinh viên có được giảm giá vé không?
+Có. Học sinh, sinh viên các trường tại Việt Nam mua vé ưu tiên 35 nghìn đồng, nhớ mang theo thẻ học sinh hoặc thẻ sinh viên.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Người cao tuổi, người già có được giảm giá vé không?
+Có. Người từ 60 tuổi trở lên mua vé ưu tiên 35 nghìn đồng, nhớ mang theo căn cước công dân.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Trẻ em có phải mua vé không, ai được miễn phí vé?
+Trẻ em dưới 16 tuổi và người khuyết tật đặc biệt nặng được miễn phí vé tham quan ban ngày.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Người khuyết tật mua vé như thế nào?
+Người khuyết tật nặng mua vé ưu tiên 35 nghìn đồng và cần có giấy tờ chứng minh. Người khuyết tật đặc biệt nặng được miễn phí.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Địa chỉ Văn Miếu ở đâu, cổng vào nằm ở phố nào?
+Cổng vào ở số 58 phố Quốc Tử Giám, phường Văn Miếu Quốc Tử Giám, Hà Nội.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Cổng ra, lối ra của Văn Miếu ở đâu?
+Có hai lối ra. Một lối ở số 19 đến 21 phố Văn Miếu, lối còn lại qua vườn Giám, đối diện số 40 phố Tôn Đức Thắng.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Đi xe buýt tuyến nào đến Văn Miếu?
+Tuyến 38 dừng ngay số 58 phố Quốc Tử Giám. Các tuyến 02, 41, E08 và E09 dừng đối diện số 40 phố Tôn Đức Thắng.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Gửi xe máy, đỗ ô tô ở đâu?
+Xe máy và xe đạp gửi ở vườn Giám. Ô tô cá nhân và xe du lịch đỗ dọc phố Văn Miếu.
+
+## Nội quy tham quan: có được sờ bia đá, hiện vật hay hút thuốc không?
+Không được. Khách không sờ, viết, vẽ lên hiện vật, bia đá và công trình kiến trúc, không giẫm cỏ, hái hoa, bẻ cành, và không hút thuốc trong khuôn viên.
+
+## Trang phục, ăn mặc thế nào khi vào Văn Miếu?
+Nội quy yêu cầu trang phục lịch sự khi vào nơi thờ tự và giữ yên tĩnh tại các nơi tôn nghiêm.
+
+## Có thuyết minh, hướng dẫn viên hay tai nghe thuyết minh không?
+Có. Di tích có tai nghe thuyết minh tự động, thuyết minh tại điểm và mã QR thông tin cho khách tham quan.
+
+## Trong Văn Miếu có wifi, nhà vệ sinh và tiện ích gì?
+Di tích có wifi miễn phí, nhà vệ sinh, quầy thông tin, bãi đỗ xe hai bánh, cửa hàng lưu niệm và thư quán.
+
+## Tour đêm Văn Miếu diễn ra ngày nào, mấy giờ buổi tối?
+Tour đêm diễn ra vào tối thứ Tư, thứ Bảy và Chủ nhật, từ 6 giờ 30 đến 10 giờ tối.
+
+## Giá vé tour đêm là bao nhiêu tiền?
+Gói một show giá 299 nghìn đồng cho người lớn và 149 nghìn đồng cho trẻ em. Gói hai show giá 399 nghìn đồng cho người lớn và 199 nghìn đồng cho trẻ em. Trẻ em là khách cao từ 1 mét đến 1 mét 30, cao dưới 1 mét được miễn phí.
+
+## Đặt vé tour đêm qua số điện thoại hotline nào?
+Bạn gọi hotline 033 644 1838 hoặc 033 644 1839 để đặt vé và hỏi chi tiết tour đêm.
+
+## Tour đêm có gì hay, có hoạt động trải nghiệm nào?
+Tour đêm mang tên Tinh hoa đạo học, có trình chiếu 3D mapping, giao lưu với thầy đồ, trải nghiệm thư pháp và in ván khắc hình Khuê Văn Các lên giấy dó.
+
+## Văn Miếu được xây dựng năm nào, do vua nào cho dựng?
+Văn Miếu được dựng năm 1070 dưới triều vua Lý Thánh Tông, là nơi thờ Khổng Tử và các bậc hiền triết.
+
+## Quốc Tử Giám được thành lập năm nào, có phải trường đại học đầu tiên không?
+Vua Lý Nhân Tông cho lập Quốc Tử Giám năm 1076. Đây là trường đại học đầu tiên của Việt Nam, nơi đào tạo nhân tài trong nhiều thế kỷ.
+
+## Chu Văn An là ai, có vai trò gì ở Quốc Tử Giám?
+Chu Văn An là người được vua Trần Minh Tông mời ra kinh đô làm Tư nghiệp Quốc Tử Giám dưới thời Trần.
+
+## Bia tiến sĩ được dựng từ khi nào, có bao nhiêu tấm bia?
+Vua Lê Thánh Tông cho khởi dựng bia tiến sĩ từ năm 1484. Hiện có 82 tấm bia, ghi tên những người đỗ đạt qua các khoa thi thời phong kiến.
+
+## Bia tiến sĩ được UNESCO công nhận danh hiệu gì?
+Năm 2011, UNESCO công nhận bia tiến sĩ là Di sản tư liệu thế giới. Năm 2015, 82 bia tiến sĩ được công nhận là Bảo vật quốc gia.
+
+## Trạng nguyên trên tấm bia khoa thi năm 1442 là ai?
+Trạng nguyên khoa thi năm Nhâm Tuất 1442 là Nguyễn Trực. Khoa này có 33 người đỗ, bia được dựng năm 1484, tức 42 năm sau.
+
+## Khuê Văn Các tượng trưng cho điều gì?
+Khuê Văn Các gắn với sao Khuê, biểu tượng của văn chương và học vấn, và được xem là biểu tượng của tinh thần hiếu học Việt Nam.
+
+## Khu nội tự Văn Miếu gồm những khu nào, đi theo thứ tự ra sao?
+Từ cổng vào, bạn lần lượt đi qua năm khu: Nhập Đạo, Thành Đạt, vườn bia tiến sĩ, Đại Thành và cuối cùng là khu Thái Học.
+
+## Văn Miếu được xếp hạng di tích quốc gia đặc biệt năm nào?
+Văn Miếu Quốc Tử Giám được công nhận là di tích lịch sử văn hoá cấp quốc gia năm 1962, và là di tích quốc gia đặc biệt năm 2012.
+
+## Học viết thư pháp, xin chữ đầu năm ở Văn Miếu được không?
+Được. Di tích có trải nghiệm viết thư pháp Việt và Hán, xin chữ đầu năm, lớp học thư pháp ngắn hạn cuối tuần và workshop cho nhóm.

@@ -20,15 +20,21 @@ class TranscriptLogger:
         self.path = log_dir / f"transcript-{session_id}.jsonl"
 
     def write(self, role: str, text: str | None, **extra: object) -> None:
-        if not text:
-            return
-        record = {
-            "ts": round(time.time(), 3),
-            "session": self.session_id,
-            "role": role,
-            "text": text,
-            **extra,
-        }
+        if text:
+            self._append({"role": role, "text": text, **extra})
+
+    def write_latency(self, latency: float, ttfb: dict[str, float]) -> None:
+        """Một dòng ``role=latency`` cho mỗi lượt; đọc lại bằng ``voice-agent latency``."""
+        self._append(
+            {
+                "role": "latency",
+                "latency": round(latency, 3),
+                "ttfb": {name: round(value, 3) for name, value in ttfb.items()},
+            }
+        )
+
+    def _append(self, fields: dict[str, object]) -> None:
+        record = {"ts": round(time.time(), 3), "session": self.session_id, **fields}
         with self.path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 

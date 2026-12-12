@@ -41,7 +41,11 @@ def knowledge_tool_schema():
         properties={
             "query": {
                 "type": "string",
-                "description": "Câu hỏi của người dùng, viết lại ngắn gọn, đủ từ khoá.",
+                "description": (
+                    "Từ khoá chính của câu hỏi, giữ từ người dùng đã nói. Không thêm tên di tích "
+                    "'Văn Miếu Quốc Tử Giám' vì mọi mục đều nói về nơi này, trừ khi câu hỏi chỉ "
+                    "về chính tên đó. Ví dụ: 'trẻ em mua vé', 'giá vé tour đêm'."
+                ),
             }
         },
         required=["query"],
